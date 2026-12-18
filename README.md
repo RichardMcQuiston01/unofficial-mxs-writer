@@ -40,11 +40,11 @@ npm install @richardmcquiston01/unofficial-mxs-writer
 
 Every function returns a result. Check `ok` before you use `value`. When `ok` is false, `error` says what is wrong.
 
-| Function | What it does |
-| --- | --- |
-| `createSetting` | Builds a setting with the codes and defaults for a machine and a processing type. |
-| `writeMxs` | Turns materials into the bytes of an MXS file. |
-| `readMxs` | Reads the bytes of an MXS file into materials. |
+| Function                                       | What it does                                                                                     |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `createSetting`                                | Builds a setting with the codes and defaults for a machine and a processing type.                |
+| `writeMxs`                                     | Turns materials into the bytes of an MXS file.                                                   |
+| `readMxs`                                      | Reads the bytes of an MXS file into materials.                                                   |
 | `readMxsFile`, `writeMxsFile`, `readImageFile` | Read and write files on disk. Import them from `@richardmcquiston01/unofficial-mxs-writer/node`. |
 
 The processing types are `PROCESSING_TYPES.CUT`, `SCORE`, `ENGRAVE`, and `PHOTO`.
@@ -126,11 +126,11 @@ await writeMxsFile('./materials-edited.mxs', file.value.materials, {
 
 These machines appeared in the sample files used to build this package. The code is the `deviceCode` value.
 
-| deviceCode | Laser | Settings seen |
-| --- | --- | --- |
-| `GS009-CLASS-4` | UV | Cut, score, engrave, photo |
-| `ZY013` | CO2 | Cut, engrave |
-| `GS006` | Red | Engrave, photo. This older layout repeats power, speed, and repeat at the top level of each setting. The package does this for you. |
+| deviceCode      | Laser | Settings seen                                                                                                                       |
+| --------------- | ----- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `GS009-CLASS-4` | UV    | Cut, score, engrave, photo                                                                                                          |
+| `ZY013`         | CO2   | Cut, score, engrave                                                                                                                 |
+| `GS006`         | Red   | Engrave, photo. This older layout repeats power, speed, and repeat at the top level of each setting. The package does this for you. |
 
 Other machines work too. Pass `laserSourceCode` and `laserPowerCode` to `createSetting`, or set them on the setting.
 
@@ -139,11 +139,11 @@ Other machines work too. Pass `laserSourceCode` and `laserPowerCode` to `createS
 ## Limits
 
 - The format was worked out from sample exports made by xTool Studio 1.10.15 (format version 1). A newer Studio may add fields. The reader keeps unknown fields and warns when the format version is not 1.
-- The tests rewrite five real exports and get the same data back. They cannot import a file into Studio. Try a new file on a copy of your library first.
+- The tests rewrite seven real exports and get the same data back. They cannot import a file into Studio. Try a new file on a copy of your library first.
 - Images must be WebP, which is what Studio stores. The package checks the file type but does not convert images.
 - Default `rawData` values exist only for the machine and type pairs seen in the samples. Other pairs start empty, so give every value you need.
 - `createSetting` makes hand-made (`editor`) settings. AI test-matrix settings are read and written as they are, but this package does not create new ones.
-- Rotary and other attachment settings were not in the samples.
+- Rotary mode is supported for the CO2 `ZY013` only, because that is the only sample. Pass `processingMode: 'rotary'` to `createSetting`. The attachment type (`rotaryAttachmentType`) is kept as read but is not set for you.
 
 [Back to Top](#table-of-contents)
 
