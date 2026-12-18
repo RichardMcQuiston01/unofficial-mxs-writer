@@ -94,4 +94,43 @@ describe('createSetting', () => {
     });
     expect(result.ok).toBe(false);
   });
+
+  it('createSetting_co2Score_usesAirPumpAndDefocusDefaults', () => {
+    const result = createSetting({
+      name: 'Score',
+      deviceCode: 'ZY013',
+      processingTypeCode: 'VECTOR_ENGRAVING',
+      power: 10,
+      speed: 200,
+    });
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.value.rawData).toMatchObject({
+      airPump: 25,
+      defocus_distance: 8,
+      power: 10,
+      speed: 200,
+      repeat: 1,
+    });
+  });
+
+  it('createSetting_rotary_writesCylinderMode', () => {
+    const rotary = createSetting({
+      name: 'Score',
+      deviceCode: 'ZY013',
+      processingTypeCode: 'VECTOR_ENGRAVING',
+      power: 20,
+      speed: 25,
+      processingMode: 'rotary',
+    });
+    const flat = createSetting({
+      name: 'Score',
+      deviceCode: 'ZY013',
+      processingTypeCode: 'VECTOR_ENGRAVING',
+      power: 20,
+      speed: 25,
+    });
+    expect(rotary.ok && rotary.value.processingModeCode).toBe('LASER_CYLINDER');
+    expect(flat.ok && flat.value.processingModeCode).toBe('LASER_PLANE');
+  });
 });
