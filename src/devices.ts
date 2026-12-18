@@ -136,6 +136,13 @@ const DEFAULT_RAW_DATA: Readonly<Record<string, MxsRawData>> = {
     overCutDistance: 0.5,
     sinkingMethod: 'one',
   },
+  [`co2:${PROCESSING_TYPES.SCORE}`]: {
+    airPump: 25,
+    defocus: false,
+    defocus_distance: 8,
+    enableKerf: false,
+    kerfDistance: 0,
+  },
   [`co2:${PROCESSING_TYPES.ENGRAVE}`]: {
     airPump: 25,
     angleType: 2,
