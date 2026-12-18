@@ -16,6 +16,11 @@ export interface CreateSettingOptions {
   speed: number;
   /** Number of passes. Default 1. */
   repeat?: number;
+  /**
+   * `plane` for flat work (default) or `rotary` for a rotary attachment.
+   * Rotary is written as `LASER_CYLINDER`. Only seen on the CO2 `ZY013`.
+   */
+  processingMode?: 'plane' | 'rotary';
   /** Extra or overriding `rawData` keys. */
   rawData?: MxsRawData;
   /** Needed only for a `deviceCode` not listed in `DEVICE_PROFILES`. */
@@ -80,6 +85,8 @@ export function createSetting(
     deviceCode: options.deviceCode,
     laserPowerCode,
     laserSourceCode,
+    processingModeCode:
+      options.processingMode === 'rotary' ? 'LASER_CYLINDER' : 'LASER_PLANE',
     processingTypeCode: options.processingTypeCode,
     rawData,
     source: 'editor',

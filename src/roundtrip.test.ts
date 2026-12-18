@@ -22,10 +22,12 @@ const expectedCounts: Record<string, { materials: number; settings: number }> =
     'acrylic-three-materials.mxs': { materials: 3, settings: 8 },
     'keychain-bitmap-uv.mxs': { materials: 2, settings: 7 },
     'four-materials-red-laser.mxs': { materials: 4, settings: 18 },
+    'black-acrylic-uv-co2-score.mxs': { materials: 1, settings: 4 },
+    'tumbler-co2-rotary.mxs': { materials: 1, settings: 2 },
   };
 
 describe('fixtures', () => {
-  it('fixtures_directory_hasAllFiveSamples', () => {
+  it('fixtures_directory_hasAllSamples', () => {
     expect(fixtureNames).toEqual(Object.keys(expectedCounts).sort());
   });
 });
