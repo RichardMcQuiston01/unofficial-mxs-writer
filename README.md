@@ -1,4 +1,4 @@
-# Project Title
+# @richardmcquiston01/unofficial-mxs-writer
 
 - Author: [Richard McQuiston](mailto:richard.mcquiston01@gmail.com)
 - Website: https://richardmcquiston.com/
@@ -10,6 +10,8 @@
 | [Overview](#overview) | [Getting Started](#getting-started) | [Buy Me a Coffee](#buy-me-a-coffee) | [License](#license) | [Copyright](#copyright) |
 
 ## Overview
+
+TypeScript based package for exporting and importing MXS files for use in xTool Studio
 
 [Back to Top](#table-of-contents)
 
