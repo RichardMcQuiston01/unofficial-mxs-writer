@@ -22,6 +22,8 @@ Use it to build a material library in code. You can also read an existing librar
 
 **This is an unofficial package. It is not made by xTool or connected to xTool.** See the [Disclaimer](#disclaimer).
 
+**Studio import is not tested yet.** No one has confirmed that xTool Studio opens a file this package writes. Try a new file on a copy of your library first.
+
 [Back to Top](#table-of-contents)
 
 ## Getting Started
@@ -139,7 +141,7 @@ Other machines work too. Pass `laserSourceCode` and `laserPowerCode` to `createS
 ## Limits
 
 - The format was worked out from sample exports made by xTool Studio 1.10.15 (format version 1). A newer Studio may add fields. The reader keeps unknown fields and warns when the format version is not 1.
-- The tests rewrite seven real exports and get the same data back. They cannot import a file into Studio. Try a new file on a copy of your library first.
+- xTool Studio has not been shown to import a file this package writes. The tests rewrite seven real exports and get the same data back, but they cannot open a file in Studio. Try a new file on a copy of your library first. The [roadmap](./ROADMAP.md) tracks this check.
 - Images must be WebP, which is what Studio stores. The package checks the file type but does not convert images.
 - Default `rawData` values exist only for the machine and type pairs seen in the samples. Other pairs start empty, so give every value you need.
 - `createSetting` makes hand-made (`editor`) settings. AI test-matrix settings are read and written as they are, but this package does not create new ones.
