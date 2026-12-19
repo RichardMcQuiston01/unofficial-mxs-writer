@@ -1,0 +1,88 @@
+{
+  "name": "@richardmcquiston01/unofficial-mxs-writer",
+  "version": "0.1.0",
+  "description": "Read and write xTool Studio .mxs laser material settings files. Unofficial; not affiliated with xTool.",
+  "keywords": [
+    "xtool",
+    "xtool-studio",
+    "mxs",
+    "laser",
+    "laser-engraver",
+    "material-settings",
+    "co2",
+    "uv"
+  ],
+  "author": "Richard McQuiston <richard.mcquiston01@gmail.com> (https://richardmcquiston.com/)",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/RichardMcQuiston01/unofficial-mxs-writer#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RichardMcQuiston01/unofficial-mxs-writer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/RichardMcQuiston01/unofficial-mxs-writer/issues"
+  },
+  "funding": {
+    "type": "individual",
+    "url": "https://ko-fi.com/P1V529Z7ZP"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./node": {
+      "import": {
+        "types": "./dist/node.d.ts",
+        "default": "./dist/node.js"
+      },
+      "require": {
+        "types": "./dist/node.d.cts",
+        "default": "./dist/node.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "COPYRIGHT",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "format": "prettier --write src package.json tsconfig.json tsup.config.ts .github/workflows",
+    "lint": "prettier --check src package.json tsconfig.json tsup.config.ts .github/workflows",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "prettier": "^3.10.3",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
