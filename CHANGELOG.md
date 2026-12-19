@@ -5,6 +5,8 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-18
+
 ### Added
 
 - `readMxs` and `readMxsFile` read `.mxs` files exported by xTool Studio and keep fields they do not know about.
