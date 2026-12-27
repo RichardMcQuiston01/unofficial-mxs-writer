@@ -5,6 +5,12 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-22
+
+### Changed
+
+- The README now says that xTool Studio import of written files is not yet verified.
+
 ## [0.1.0] - 2026-12-18
 
 ### Added

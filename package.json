@@ -1,6 +1,6 @@
 {
   "name": "@richardmcquiston01/unofficial-mxs-writer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Read and write xTool Studio .mxs laser material settings files. Unofficial; not affiliated with xTool.",
   "keywords": [
     "xtool",
